@@ -23,7 +23,7 @@ function ScrollManager() {
 function PageFallback() {
   return (
     <div className="flex min-h-[50vh] items-center justify-center" role="status" aria-label="Loading">
-      <Loader2 className="h-6 w-6 animate-spin text-zinc-400" />
+      <Loader2 className="h-5 w-5 animate-spin text-faint" />
     </div>
   );
 }
@@ -33,7 +33,7 @@ export function Layout() {
     <div className="flex min-h-dvh flex-col">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:shadow-lg dark:focus:bg-ink-850"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-surface focus:px-4 focus:py-2 focus:text-sm focus:shadow-lg"
       >
         Skip to content
       </a>
