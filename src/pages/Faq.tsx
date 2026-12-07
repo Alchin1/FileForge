@@ -48,12 +48,12 @@ const FAQS: { q: string; a: string }[] = [
 export default function Faq() {
   return (
     <ContentPage eyebrow="Help" title="Frequently asked questions" intro="Everything you need to know about how FileForge works.">
-      <div className="not-prose divide-y divide-zinc-200/80 rounded-2xl border border-zinc-200/80 dark:divide-ink-700/70 dark:border-ink-700/70">
+      <div className="not-prose divide-y divide-line rounded-xl border border-line bg-surface">
         {FAQS.map(({ q, a }) => (
           <details key={q} className="group px-5 [&_summary::-webkit-details-marker]:hidden">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-left font-medium text-zinc-900 dark:text-zinc-100">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-left font-medium text-ink">
               {q}
-              <ChevronDown className="h-4 w-4 shrink-0 text-zinc-400 transition-transform group-open:rotate-180" />
+              <ChevronDown className="h-4 w-4 shrink-0 text-faint transition-transform group-open:rotate-180" />
             </summary>
             <p className="-mt-1 pb-5 text-[15px]">{a}</p>
           </details>
