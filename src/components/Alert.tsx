@@ -4,10 +4,10 @@ import type { ReactNode } from 'react';
 type Tone = 'error' | 'info' | 'success';
 
 const STYLES: Record<Tone, string> = {
-  error: 'border-red-200 bg-red-50 text-red-800 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-300',
-  info: 'border-zinc-200 bg-zinc-50 text-zinc-700 dark:border-ink-700 dark:bg-ink-850 dark:text-zinc-300',
+  error: 'border-red-700/20 bg-red-50 text-red-800 dark:border-red-400/25 dark:bg-red-950/30 dark:text-red-300',
+  info: 'border-line bg-subtle text-ink',
   success:
-    'border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300',
+    'border-accent/25 bg-accent-soft text-ink',
 };
 
 const ICONS = { error: AlertCircle, info: Info, success: CheckCircle2 } as const;
@@ -23,7 +23,7 @@ export function Alert({ tone = 'info', children, onDismiss }: AlertProps) {
   return (
     <div
       role={tone === 'error' ? 'alert' : 'status'}
-      className={`flex items-start gap-3 rounded-xl border px-4 py-3 text-sm animate-fade-in ${STYLES[tone]}`}
+      className={`flex items-start gap-3 rounded-lg border px-4 py-3 text-sm animate-fade-in ${STYLES[tone]}`}
     >
       <Icon className="mt-0.5 h-4 w-4 shrink-0" />
       <div className="min-w-0 flex-1 leading-6">{children}</div>

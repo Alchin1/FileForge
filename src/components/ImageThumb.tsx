@@ -22,7 +22,7 @@ export function ImageThumb({ blob, alt, className = '', fit = 'cover' }: ImageTh
         />
       ) : (
         <div className="flex h-full w-full items-center justify-center">
-          <ImageIcon className="h-5 w-5 text-zinc-300" />
+          <ImageIcon className="h-5 w-5 text-faint" />
         </div>
       )}
     </div>

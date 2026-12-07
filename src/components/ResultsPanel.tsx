@@ -41,20 +41,20 @@ export function ResultsPanel({ results, zipName, kind, compareSizes: showCompari
 
   return (
     <section aria-labelledby="results-heading" className="card overflow-hidden animate-fade-in">
-      <div className="flex flex-wrap items-center gap-3 border-b border-zinc-200/80 px-5 py-4 dark:border-ink-700/70">
+      <div className="flex flex-wrap items-center gap-3 border-b border-line px-5 py-4">
         <div className="mr-auto">
-          <h2 id="results-heading" className="text-base font-semibold text-zinc-900 dark:text-zinc-50">
+          <h2 id="results-heading" className="text-base font-semibold text-ink">
             {pluralize(results.length, 'file')} ready
           </h2>
           {showComparison && (
-            <p className="mt-0.5 text-sm text-zinc-500 tabular-nums dark:text-zinc-400">
+            <p className="mt-0.5 text-sm text-muted tabular-nums">
               {formatBytes(totalBefore)} → {formatBytes(totalAfter)}
               {total.direction !== 'same' && (
                 <span
                   className={
                     total.direction === 'smaller'
-                      ? 'ml-1.5 font-medium text-emerald-600 dark:text-emerald-400'
-                      : 'ml-1.5 font-medium text-amber-600 dark:text-amber-400'
+                      ? 'ml-1.5 font-medium text-accent'
+                      : 'ml-1.5 font-medium text-amber-700 dark:text-amber-300'
                   }
                 >
                   ({formatPercent(total.percent)})
@@ -83,23 +83,23 @@ export function ResultsPanel({ results, zipName, kind, compareSizes: showCompari
         )}
       </div>
 
-      {zipError && <p className="border-b border-red-200 bg-red-50 px-5 py-2 text-sm text-red-700 dark:border-red-500/20 dark:bg-red-500/10 dark:text-red-300">{zipError}</p>}
+      {zipError && <p className="border-b border-line bg-red-50 px-5 py-2 text-sm text-red-800 dark:bg-red-950/30 dark:text-red-300">{zipError}</p>}
 
-      <ul className="divide-y divide-zinc-100 dark:divide-ink-800">
+      <ul className="divide-y divide-line">
         {results.map((result) => (
           <li key={result.id} className="flex items-center gap-4 px-5 py-4">
             {kind === 'image' ? (
-              <ImageThumb blob={result.blob} alt={`Preview of ${result.name}`} className="h-16 w-16 shrink-0 rounded-xl ring-1 ring-zinc-200 dark:ring-ink-700" />
+              <ImageThumb blob={result.blob} alt={`Preview of ${result.name}`} className="h-14 w-14 shrink-0 rounded-lg ring-1 ring-line" />
             ) : (
-              <div className="flex h-16 w-14 shrink-0 items-center justify-center rounded-xl bg-rose-50 text-rose-600 ring-1 ring-rose-100 dark:bg-rose-500/10 dark:text-rose-400 dark:ring-rose-500/20">
+              <div className="icon-tile h-14 w-12">
                 <FileText className="h-6 w-6" />
               </div>
             )}
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-medium text-zinc-900 dark:text-zinc-100" title={result.name}>
+              <p className="truncate text-sm font-medium text-ink" title={result.name}>
                 {result.name}
               </p>
-              <p className="mt-0.5 text-xs text-zinc-500 tabular-nums dark:text-zinc-400">
+              <p className="mt-0.5 text-xs text-muted tabular-nums">
                 {result.width && result.height ? `${result.width} × ${result.height}px · ` : ''}
                 {formatBytes(result.blob.size)}
                 {result.note ? ` · ${result.note}` : ''}

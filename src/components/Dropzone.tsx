@@ -88,35 +88,35 @@ export function Dropzone({
       onDragOver={onDragOver}
       onDrop={onDrop}
       data-dragging={dragging || undefined}
-      className={`group relative flex flex-col items-center justify-center rounded-2xl border-2 border-dashed text-center transition-all duration-200 ${
+      className={`group relative flex flex-col items-center justify-center rounded-xl border border-dashed text-center transition-colors duration-150 ${
         compact ? 'px-4 py-6' : 'px-6 py-12 sm:py-16'
       } ${
         dragging
-          ? 'scale-[1.01] border-brand-500 bg-brand-50/70 dark:bg-brand-500/10'
-          : 'border-zinc-200 bg-zinc-50/60 hover:border-zinc-300 hover:bg-zinc-50 dark:border-ink-700 dark:bg-ink-900/60 dark:hover:border-zinc-600 dark:hover:bg-ink-900'
+          ? 'border-accent bg-accent-soft/60'
+          : 'border-line bg-surface hover:border-accent/50'
       }`}
     >
       <div
-        className={`mb-4 flex items-center justify-center rounded-2xl bg-white shadow-sm ring-1 ring-zinc-200 transition-transform duration-200 group-data-dragging:-translate-y-1 dark:bg-ink-850 dark:ring-ink-700 ${
+        className={`icon-tile mb-4 rounded-xl ${
           compact ? 'h-10 w-10' : 'h-14 w-14'
         }`}
       >
-        <UploadCloud className={`${compact ? 'h-5 w-5' : 'h-6 w-6'} text-brand-600 dark:text-brand-400`} />
+        <UploadCloud className={`${compact ? 'h-5 w-5' : 'h-6 w-6'} text-accent`} />
       </div>
-      <p className={`font-semibold text-zinc-900 dark:text-zinc-100 ${compact ? 'text-sm' : 'text-base'}`}>
+      <p className={`font-semibold text-ink ${compact ? 'text-sm' : 'text-base'}`}>
         {dragging ? 'Release to add files' : title}
       </p>
-      <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+      <p className="mt-1 text-sm text-muted">
         or{' '}
         <label
           htmlFor={inputId}
-          className="cursor-pointer font-medium text-brand-600 underline-offset-4 hover:underline dark:text-brand-400"
+          className="cursor-pointer font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent"
         >
           browse your device
         </label>
         {enablePaste && <span className="hidden sm:inline"> · paste with Ctrl/⌘ + V</span>}
       </p>
-      {hint && <p className="mt-3 text-xs text-zinc-400 dark:text-zinc-500">{hint}</p>}
+      {hint && <p className="mt-3 text-xs text-faint">{hint}</p>}
       <input
         ref={inputRef}
         id={inputId}
