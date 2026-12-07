@@ -25,12 +25,9 @@ describe('deployment configuration', () => {
     expect(csp).toMatch(/frame-ancestors 'none'/);
   });
 
-  it('serves the SPA for client-side routes but not for static assets', () => {
-    const pattern = new RegExp(`^${vercel.rewrites[0].source}$`);
-    expect(vercel.rewrites[0].destination).toBe('/index.html');
-    expect(pattern.test('/tools/merge-pdf')).toBe(true);
-    expect(pattern.test('/privacy')).toBe(true);
-    expect(pattern.test('/assets/index.js')).toBe(false);
-    expect(pattern.test('/favicon.svg')).toBe(false);
+  it('rewrites client-side routes to the SPA entry point', () => {
+    // Vercel serves files that exist (assets, favicon) before applying rewrites,
+    // so a catch-all rewrite only affects client-side routes such as /tools/merge-pdf.
+    expect(vercel.rewrites).toEqual([{ source: '/(.*)', destination: '/index.html' }]);
   });
 });
