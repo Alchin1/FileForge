@@ -1,4 +1,4 @@
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import type { ToolDefinition } from '../tools';
 
@@ -7,16 +7,16 @@ export function ToolCard({ tool }: { tool: ToolDefinition }) {
   return (
     <Link
       to={tool.path}
-      className="group card relative flex h-full flex-col p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-zinc-300 hover:shadow-lg hover:shadow-zinc-900/5 dark:hover:border-ink-700 dark:hover:bg-ink-850 dark:hover:shadow-black/30"
+      className="group flex h-full flex-col rounded-xl border border-line bg-surface p-4 transition-colors duration-150 hover:border-accent/50 hover:bg-subtle/60"
     >
-      <div className="flex items-start justify-between">
-        <span className={`flex h-11 w-11 items-center justify-center rounded-xl ring-1 ring-inset ${tool.accent}`}>
-          <Icon className="h-5 w-5" />
+      <div className="flex items-center gap-3">
+        <span className="icon-tile h-9 w-9">
+          <Icon className="h-[18px] w-[18px]" />
         </span>
-        <ArrowUpRight className="h-4 w-4 text-zinc-300 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-zinc-600 dark:text-zinc-600 dark:group-hover:text-zinc-300" />
+        <h3 className="text-[15px] font-semibold text-ink">{tool.name}</h3>
+        <ArrowRight className="ml-auto h-4 w-4 text-faint transition-all group-hover:translate-x-0.5 group-hover:text-accent" />
       </div>
-      <h3 className="mt-5 text-base font-semibold text-zinc-900 dark:text-zinc-50">{tool.name}</h3>
-      <p className="mt-1.5 text-sm leading-6 text-zinc-500 dark:text-zinc-400">{tool.description}</p>
+      <p className="mt-3 text-sm leading-6 text-muted">{tool.description}</p>
     </Link>
   );
 }
