@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta
+      name="description"
+      content="FileForge is a privacy-first toolkit for converting, compressing, resizing and cropping images and merging, splitting and reordering PDFs — entirely in your browser."
+    />
+    <meta property="og:title" content="FileForge — Private file tools in your browser" />
+    <meta
+      property="og:description"
+      content="Convert, compress, resize and crop images. Merge, split and reorder PDFs. Your files never leave your device."
+    />
+    <meta property="og:type" content="website" />
+    <title>FileForge — Private file tools in your browser</title>
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('fileforge-theme');
+          var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (dark) document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
