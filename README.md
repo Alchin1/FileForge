@@ -9,6 +9,8 @@
 Convert, compress, resize and crop images. Merge, split and reorder PDFs. Turn images into PDFs.
 Everything happens on your device, and your files are never uploaded.
 
+**[🌐 Live site: fileforge-gules.vercel.app](https://fileforge-gules.vercel.app)**
+
 [![CI](https://github.com/Alchin1/FileForge/actions/workflows/ci.yml/badge.svg)](https://github.com/Alchin1/FileForge/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-6366f1.svg)](LICENSE)
 ![React](https://img.shields.io/badge/React-19-149eca)
@@ -125,7 +127,9 @@ npm test
 ## Deployment
 
 The app is a static single-page application. `vercel.json` sets up the build, SPA rewrites, long-term caching for
-hashed assets, and the security headers. Every push to `main` deploys to production automatically.
+hashed assets, and the security headers.
+
+**Production:** https://fileforge-gules.vercel.app
 
 ## Contributing
 
