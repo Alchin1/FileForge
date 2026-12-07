@@ -12,7 +12,7 @@ Everything happens on your device, and your files are never uploaded.
 **[🌐 Live site: fileforge-gules.vercel.app](https://fileforge-gules.vercel.app)**
 
 [![CI](https://github.com/Alchin1/FileForge/actions/workflows/ci.yml/badge.svg)](https://github.com/Alchin1/FileForge/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-6366f1.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-287d57.svg)](LICENSE)
 ![React](https://img.shields.io/badge/React-19-149eca)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6)
 
@@ -47,6 +47,22 @@ Everything happens on your device, and your files are never uploaded.
 - **Light and dark modes.** Follows your system setting by default and remembers your choice.
 - **Responsive and accessible.** Works on phones and desktops, with keyboard-friendly controls.
 - **Strict security headers.** The Content Security Policy blocks every third-party connection.
+
+## Design
+
+FileForge uses a calm, utility-focused look with no gradients or decorative effects:
+
+| Token | Light | Dark |
+| --- | --- | --- |
+| Forest (brand, footer) | `#142D26` | `#0D1210` |
+| Emerald (actions, accents) | `#287D57` | `#5AA883` |
+| Canvas (background) | `#F5F3EE` warm cream | `#121614` charcoal |
+| Stone (borders) | `#E4E7E1` / `#DCDFD8` | `#2B3530` |
+| Ink (text) | `#19221E` | `#E6EAE3` |
+
+Colours are defined once as CSS variables in `src/index.css` and exposed as Tailwind utilities (`bg-canvas`,
+`text-ink`, `border-line`, `bg-accent`…), so light and dark mode share the same markup. Headings use a system serif
+stack, and body text uses the system sans-serif stack. No web fonts are downloaded.
 
 ## Tech stack
 
