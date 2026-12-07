@@ -131,6 +131,12 @@ hashed assets, and the security headers.
 
 **Production:** https://fileforge-gules.vercel.app
 
+The Vercel project is connected to this repository through the Vercel GitHub integration:
+
+- every push to `main` is built and deployed to production automatically
+- pull requests get their own preview deployments
+- GitHub Actions runs lint, type checks, tests and a production build on Node 22 and 24 for every push and pull request
+
 ## Contributing
 
 Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first.
