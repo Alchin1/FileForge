@@ -89,7 +89,7 @@ export default function CropImage() {
               fracAspect={fracAspect}
               onImageSize={onImageSize}
             />
-            <p className="text-center text-xs text-zinc-500 tabular-nums dark:text-zinc-400">
+            <p className="text-center text-xs text-muted tabular-nums">
               {output ? `Selection: ${output.width} × ${output.height}px of ${size?.width} × ${size?.height}px` : 'Loading image…'}
               {' · '}The same crop area is applied to every image in the batch.
             </p>

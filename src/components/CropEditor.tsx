@@ -84,7 +84,7 @@ export function CropEditor({ image, rect, onChange, fracAspect, onImageSize }: C
         )}
         {/* Dimming mask lives in its own clipped layer so the handles are never cut off. */}
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-          <div className="absolute shadow-[0_0_0_9999px_rgba(9,9,11,0.55)]" style={boxStyle} />
+          <div className="absolute shadow-[0_0_0_9999px_rgba(20,45,38,0.55)]" style={boxStyle} />
         </div>
         <div className="absolute inset-0">
           <div
@@ -94,7 +94,7 @@ export function CropEditor({ image, rect, onChange, fracAspect, onImageSize }: C
             aria-valuetext={`${Math.round(rect.w * 100)}% by ${Math.round(rect.h * 100)}% at ${Math.round(rect.x * 100)}%, ${Math.round(rect.y * 100)}%`}
             onKeyDown={onKeyDown}
             onPointerDown={(e) => startDrag(e, 'move')}
-            className="absolute cursor-move border-2 border-white outline-none focus-visible:border-brand-400"
+            className="absolute cursor-move border-2 border-white outline-none focus-visible:border-accent-strong"
             style={boxStyle}
           >
             <div className="pointer-events-none absolute inset-0 grid grid-cols-3 grid-rows-3">
@@ -107,7 +107,7 @@ export function CropEditor({ image, rect, onChange, fracAspect, onImageSize }: C
                 key={handle.id}
                 onPointerDown={(e) => startDrag(e, handle.id)}
                 style={{ cursor: handle.cursor }}
-                className={`absolute h-4 w-4 rounded-full border-2 border-brand-600 bg-white shadow ${handle.className}`}
+                className={`absolute h-4 w-4 rounded-full border-2 border-accent bg-white shadow ${handle.className}`}
                 aria-hidden="true"
               />
             ))}

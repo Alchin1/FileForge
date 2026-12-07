@@ -55,10 +55,10 @@ export default function ConvertImage() {
                   type="color"
                   value={background}
                   onChange={(e) => setBackground(e.target.value)}
-                  className="h-9 w-12 cursor-pointer rounded-lg border border-zinc-200 bg-white p-1 dark:border-ink-700 dark:bg-ink-850"
+                  className="h-9 w-12 cursor-pointer rounded-lg border border-line bg-surface p-1"
                   aria-label="Background colour"
                 />
-                <span className="font-mono text-sm text-zinc-600 uppercase dark:text-zinc-400">{background}</span>
+                <span className="font-mono text-sm text-muted uppercase">{background}</span>
               </div>
             </Field>
           )}

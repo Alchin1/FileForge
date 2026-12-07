@@ -111,9 +111,9 @@ export function ImageBatchTool({
           {renderWorkspace?.(activeFile)}
           <section className="card p-5" aria-labelledby="input-heading">
             <div className="mb-4 flex items-center justify-between gap-3">
-              <h2 id="input-heading" className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+              <h2 id="input-heading" className="text-sm font-semibold text-ink">
                 {pluralize(files.length, 'image')}{' '}
-                <span className="font-normal text-zinc-500 dark:text-zinc-400">
+                <span className="font-normal text-muted">
                   · {formatBytes(files.reduce((sum, f) => sum + f.file.size, 0))}
                 </span>
               </h2>
@@ -130,27 +130,27 @@ export function ImageBatchTool({
                     <button
                       type="button"
                       onClick={() => setActiveId(item.id)}
-                      className={`block w-full overflow-hidden rounded-xl text-left ring-1 transition-all ${
+                      className={`block w-full overflow-hidden rounded-lg text-left ring-1 transition-shadow ${
                         selected
-                          ? 'ring-2 ring-brand-500'
-                          : 'ring-zinc-200 hover:ring-zinc-300 dark:ring-ink-700 dark:hover:ring-zinc-600'
+                          ? 'ring-2 ring-accent'
+                          : 'ring-line hover:ring-faint/60'
                       }`}
                       aria-pressed={renderWorkspace ? selected : undefined}
                       aria-label={renderWorkspace ? `Select ${item.file.name}` : item.file.name}
                     >
                       <ImageThumb blob={item.file} alt="" className="aspect-square w-full" />
-                      <div className="bg-white px-2.5 py-2 dark:bg-ink-850">
-                        <p className="truncate text-xs font-medium text-zinc-800 dark:text-zinc-200" title={item.file.name}>
+                      <div className="border-t border-line bg-surface px-2.5 py-2">
+                        <p className="truncate text-xs font-medium text-ink" title={item.file.name}>
                           {item.file.name}
                         </p>
-                        <p className="text-[11px] text-zinc-500 tabular-nums">{formatBytes(item.file.size)}</p>
+                        <p className="text-[11px] text-muted tabular-nums">{formatBytes(item.file.size)}</p>
                       </div>
                     </button>
                     <button
                       type="button"
                       onClick={() => removeFile(item.id)}
                       disabled={busy}
-                      className="absolute top-1.5 right-1.5 flex h-7 w-7 items-center justify-center rounded-full bg-white/90 text-zinc-600 opacity-100 shadow-sm ring-1 ring-zinc-200 backdrop-blur transition-opacity hover:text-zinc-900 sm:opacity-0 sm:group-hover:opacity-100 sm:focus:opacity-100 dark:bg-ink-850/90 dark:text-zinc-300 dark:ring-ink-700"
+                      className="absolute top-1.5 right-1.5 flex h-7 w-7 items-center justify-center rounded-full bg-surface/95 text-muted opacity-100 shadow-sm ring-1 ring-line transition-opacity hover:text-ink sm:opacity-0 sm:group-hover:opacity-100 sm:focus:opacity-100"
                       aria-label={`Remove ${item.file.name}`}
                     >
                       <X className="h-3.5 w-3.5" />
@@ -159,7 +159,7 @@ export function ImageBatchTool({
                 );
               })}
               <li>
-                <label className="flex aspect-square h-full cursor-pointer flex-col items-center justify-center gap-1.5 rounded-xl border-2 border-dashed border-zinc-200 text-sm text-zinc-500 transition-colors hover:border-brand-400 hover:text-brand-600 dark:border-ink-700 dark:text-zinc-400 dark:hover:border-brand-500 dark:hover:text-brand-400">
+                <label className="flex aspect-square h-full cursor-pointer flex-col items-center justify-center gap-1.5 rounded-lg border border-dashed border-line text-sm text-muted transition-colors hover:border-accent hover:text-accent">
                   <Plus className="h-5 w-5" />
                   Add more
                   <input
@@ -209,9 +209,9 @@ export function ImageBatchTool({
 
   const sidebar = (
     <>
-      <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Settings</h2>
+      <h2 className="text-sm font-semibold text-ink">Settings</h2>
       {settings}
-      <div className="border-t border-zinc-200/80 pt-5 dark:border-ink-700/70">
+      <div className="border-t border-line pt-5">
         <button type="button" className="btn-accent w-full py-3" disabled={!hasFiles || busy || Boolean(blockedReason)} onClick={start}>
           {busy ? (
             <>
@@ -226,17 +226,17 @@ export function ImageBatchTool({
           )}
         </button>
         {busy && (
-          <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-zinc-100 dark:bg-ink-800" role="progressbar" aria-valuenow={progress.done} aria-valuemax={progress.total}>
-            <div className="h-full rounded-full bg-brand-600 transition-[width]" style={{ width: `${(progress.done / progress.total) * 100}%` }} />
+          <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-subtle" role="progressbar" aria-valuenow={progress.done} aria-valuemax={progress.total}>
+            <div className="h-full rounded-full bg-accent transition-[width]" style={{ width: `${(progress.done / progress.total) * 100}%` }} />
           </div>
         )}
         {stale && !busy && (
-          <p className="mt-3 text-center text-xs text-zinc-500 dark:text-zinc-400">Settings or files changed — run again to update results.</p>
+          <p className="mt-3 text-center text-xs text-muted">Settings or files changed — run again to update results.</p>
         )}
         {blockedReason && hasFiles && (
-          <p className="mt-3 text-center text-xs text-amber-600 dark:text-amber-400">{blockedReason}</p>
+          <p className="mt-3 text-center text-xs text-amber-700 dark:text-amber-300">{blockedReason}</p>
         )}
-        {!hasFiles && <p className="mt-3 text-center text-xs text-zinc-500 dark:text-zinc-400">Add images to get started.</p>}
+        {!hasFiles && <p className="mt-3 text-center text-xs text-muted">Add images to get started.</p>}
       </div>
     </>
   );
