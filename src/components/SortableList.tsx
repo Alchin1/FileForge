@@ -70,7 +70,7 @@ export function SortableList<T extends { id: string }>({
             setOverId(null);
           }}
           className={`transition-all ${dragId === item.id ? 'opacity-40' : ''} ${
-            overId === item.id && dragId !== item.id ? 'ring-2 ring-brand-500 ring-offset-2 ring-offset-white dark:ring-offset-ink-950' : ''
+            overId === item.id && dragId !== item.id ? 'ring-2 ring-accent ring-offset-2 ring-offset-canvas' : ''
           } ${itemClassName}`}
         >
           {renderItem(item, {

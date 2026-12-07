@@ -105,9 +105,9 @@ export default function MergePdf() {
             ) : (
               <section className="card p-5" aria-labelledby="merge-list">
                 <div className="mb-4 flex items-center justify-between gap-3">
-                  <h2 id="merge-list" className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                  <h2 id="merge-list" className="text-sm font-semibold text-ink">
                     {pluralize(items.length, 'document')}
-                    <span className="font-normal text-zinc-500 dark:text-zinc-400"> · {pluralize(totalPages, 'page')}</span>
+                    <span className="font-normal text-muted"> · {pluralize(totalPages, 'page')}</span>
                   </h2>
                   <button type="button" className="btn-ghost px-2.5 py-1.5 text-xs" onClick={reset}>
                     <Trash2 className="h-3.5 w-3.5" /> Clear all
@@ -117,7 +117,7 @@ export default function MergePdf() {
                   label="PDF files in merge order"
                   items={items}
                   onChange={setItems}
-                  itemClassName="rounded-xl"
+                  itemClassName="rounded-lg"
                   renderItem={(item, h) => (
                     <PdfFileCard
                       name={item.file.name}
@@ -128,7 +128,7 @@ export default function MergePdf() {
                       leading={
                         <>
                           <DragHandle />
-                          <span className="w-5 text-center text-xs font-semibold text-zinc-400 tabular-nums">{h.index + 1}</span>
+                          <span className="w-5 text-center text-xs font-semibold text-faint tabular-nums">{h.index + 1}</span>
                         </>
                       }
                       actions={
@@ -160,19 +160,19 @@ export default function MergePdf() {
         }
         sidebar={
           <>
-            <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Settings</h2>
+            <h2 className="text-sm font-semibold text-ink">Settings</h2>
             <OutputNameField value={name} onChange={setName} />
-            <p className="text-xs leading-5 text-zinc-500 dark:text-zinc-400">
+            <p className="text-xs leading-5 text-muted">
               Drag files or use the arrows to change the order. Pages are copied exactly as they are, including links and
               form fields where possible.
             </p>
-            <div className="border-t border-zinc-200/80 pt-5 dark:border-ink-700/70">
+            <div className="border-t border-line pt-5">
               <button type="button" className="btn-accent w-full py-3" disabled={!canMerge} onClick={merge}>
                 {busy && <Loader2 className="h-4 w-4 animate-spin" />}
                 {busy ? 'Merging…' : `Merge ${items.length > 0 ? pluralize(items.length, 'PDF') : 'PDFs'}`}
               </button>
-              {items.length === 1 && <p className="mt-3 text-center text-xs text-zinc-500">Add at least one more PDF.</p>}
-              {hasErrors && <p className="mt-3 text-center text-xs text-red-600 dark:text-red-400">Remove unreadable files to continue.</p>}
+              {items.length === 1 && <p className="mt-3 text-center text-xs text-muted">Add at least one more PDF.</p>}
+              {hasErrors && <p className="mt-3 text-center text-xs text-red-700 dark:text-red-400">Remove unreadable files to continue.</p>}
             </div>
           </>
         }

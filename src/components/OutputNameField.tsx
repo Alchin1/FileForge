@@ -15,7 +15,7 @@ export function OutputNameField({ value, onChange, extension = 'pdf' }: OutputNa
       </label>
       <div className="relative">
         <input id={id} type="text" value={value} onChange={(e) => onChange(e.target.value)} className="input pr-12" spellCheck={false} />
-        <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-xs text-zinc-400">.{extension}</span>
+        <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-xs text-faint">.{extension}</span>
       </div>
     </div>
   );

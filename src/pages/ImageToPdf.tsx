@@ -121,9 +121,9 @@ export default function ImageToPdf() {
             ) : (
               <section className="card p-5" aria-labelledby="img-list">
                 <div className="mb-4 flex items-center justify-between gap-3">
-                  <h2 id="img-list" className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                  <h2 id="img-list" className="text-sm font-semibold text-ink">
                     {pluralize(items.length, 'page')}
-                    <span className="font-normal text-zinc-500 dark:text-zinc-400"> · {formatBytes(items.reduce((s, i) => s + i.file.size, 0))}</span>
+                    <span className="font-normal text-muted"> · {formatBytes(items.reduce((s, i) => s + i.file.size, 0))}</span>
                   </h2>
                   <button type="button" className="btn-ghost px-2.5 py-1.5 text-xs" onClick={reset} disabled={busy}>
                     <Trash2 className="h-3.5 w-3.5" /> Clear all
@@ -133,23 +133,23 @@ export default function ImageToPdf() {
                   label="Images in page order"
                   items={items}
                   onChange={setItems}
-                  itemClassName="rounded-xl"
+                  itemClassName="rounded-lg"
                   renderItem={(item, h) => (
-                    <div className="flex items-center gap-3 rounded-xl border border-zinc-200/80 bg-white px-3 py-2.5 dark:border-ink-700/70 dark:bg-ink-900">
+                    <div className="flex items-center gap-3 rounded-lg border border-line bg-surface px-3 py-2.5">
                       <DragHandle />
-                      <span className="w-5 text-center text-xs font-semibold text-zinc-400 tabular-nums">{h.index + 1}</span>
-                      <ImageThumb blob={item.file} alt="" className="h-12 w-12 shrink-0 rounded-lg ring-1 ring-zinc-200 dark:ring-ink-700" />
+                      <span className="w-5 text-center text-xs font-semibold text-faint tabular-nums">{h.index + 1}</span>
+                      <ImageThumb blob={item.file} alt="" className="h-12 w-12 shrink-0 rounded-lg ring-1 ring-line" />
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-sm font-medium text-zinc-900 dark:text-zinc-100" title={item.file.name}>
+                        <p className="truncate text-sm font-medium text-ink" title={item.file.name}>
                           {item.file.name}
                         </p>
-                        <p className="text-xs text-zinc-500 tabular-nums dark:text-zinc-400">{formatBytes(item.file.size)}</p>
+                        <p className="text-xs text-muted tabular-nums">{formatBytes(item.file.size)}</p>
                       </div>
                       <MoveButtons label={item.file.name} isFirst={h.isFirst} isLast={h.isLast} onUp={h.moveUp} onDown={h.moveDown} />
                       <button
                         type="button"
                         onClick={() => setItems((prev) => prev.filter((p) => p.id !== item.id))}
-                        className="rounded-lg p-2 text-zinc-400 hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-ink-800 dark:hover:text-zinc-200"
+                        className="rounded-lg p-2 text-faint hover:bg-subtle hover:text-ink"
                         aria-label={`Remove ${item.file.name}`}
                       >
                         <X className="h-4 w-4" />
@@ -172,12 +172,12 @@ export default function ImageToPdf() {
         }
         sidebar={
           <>
-            <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Settings</h2>
+            <h2 className="text-sm font-semibold text-ink">Settings</h2>
             <SegmentedControl label="Page size" value={pageSize} options={SIZE_OPTIONS} onChange={setPageSize} />
             {pageSize !== 'fit' && <SegmentedControl label="Orientation" value={orientation} options={ORIENTATION_OPTIONS} onChange={setOrientation} hint="Auto picks landscape for wide images." />}
             <SegmentedControl label="Margin" value={margin} options={MARGIN_OPTIONS} onChange={setMargin} />
             <OutputNameField value={name} onChange={setName} />
-            <div className="border-t border-zinc-200/80 pt-5 dark:border-ink-700/70">
+            <div className="border-t border-line pt-5">
               <button type="button" className="btn-accent w-full py-3" disabled={!items.length || busy} onClick={create}>
                 {busy && <Loader2 className="h-4 w-4 animate-spin" />}
                 {busy ? progress : 'Create PDF'}

@@ -121,12 +121,12 @@ export default function SplitPdf() {
                       {groups.slice(0, 40).map((g, i) => (
                         <li
                           key={i}
-                          className="rounded-lg bg-zinc-100 px-2.5 py-1 font-mono text-xs text-zinc-700 tabular-nums dark:bg-ink-800 dark:text-zinc-300"
+                          className="rounded-md border border-line bg-subtle px-2.5 py-1 font-mono text-xs text-ink tabular-nums"
                         >
                           {g.length === 1 ? `p${g[0] + 1}` : groupLabel(g).replace('pages-', 'p').replaceAll('_', ',')}
                         </li>
                       ))}
-                      {groups.length > 40 && <li className="px-1 py-1 text-xs text-zinc-500">+{groups.length - 40} more</li>}
+                      {groups.length > 40 && <li className="px-1 py-1 text-xs text-muted">+{groups.length - 40} more</li>}
                     </ul>
                   </div>
                 )}
@@ -142,16 +142,16 @@ export default function SplitPdf() {
         }
         sidebar={
           <>
-            <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Settings</h2>
+            <h2 className="text-sm font-semibold text-ink">Settings</h2>
             <SegmentedControl label="Split mode" value={mode} options={MODE_OPTIONS} onChange={setMode} />
-            {mode === 'all' && <p className="text-xs leading-5 text-zinc-500 dark:text-zinc-400">Every page becomes its own PDF.</p>}
+            {mode === 'all' && <p className="text-xs leading-5 text-muted">Every page becomes its own PDF.</p>}
             {mode === 'ranges' && (
               <div>
                 <label className="label" htmlFor="ranges">
                   Page ranges
                 </label>
                 <input id="ranges" className="input font-mono" value={ranges} onChange={(e) => setRanges(e.target.value)} spellCheck={false} />
-                <p className="mt-1.5 text-xs leading-5 text-zinc-500 dark:text-zinc-400">
+                <p className="mt-1.5 text-xs leading-5 text-muted">
                   Each comma-separated range becomes a file. Example: <code className="font-mono">1-3, 4, 5-</code>
                 </p>
               </div>
@@ -163,13 +163,13 @@ export default function SplitPdf() {
                   Pages to extract
                 </label>
                 <input id="extract" className="input font-mono" value={extract} onChange={(e) => setExtract(e.target.value)} spellCheck={false} />
-                <p className="mt-1.5 text-xs leading-5 text-zinc-500 dark:text-zinc-400">
+                <p className="mt-1.5 text-xs leading-5 text-muted">
                   Selected pages are combined into one new PDF. Example: <code className="font-mono">1, 3-5</code>
                 </p>
               </div>
             )}
-            {planError && <p className="text-xs text-red-600 dark:text-red-400">{planError}</p>}
-            <div className="border-t border-zinc-200/80 pt-5 dark:border-ink-700/70">
+            {planError && <p className="text-xs text-red-700 dark:text-red-400">{planError}</p>}
+            <div className="border-t border-line pt-5">
               <button
                 type="button"
                 className="btn-accent w-full py-3"
@@ -179,7 +179,7 @@ export default function SplitPdf() {
                 {busy && <Loader2 className="h-4 w-4 animate-spin" />}
                 {busy ? 'Splitting…' : pageCount && !planError ? `Create ${pluralize(groups.length, 'PDF')}` : 'Split PDF'}
               </button>
-              {pdf.loading && <p className="mt-3 text-center text-xs text-zinc-500">Reading document…</p>}
+              {pdf.loading && <p className="mt-3 text-center text-xs text-muted">Reading document…</p>}
             </div>
           </>
         }

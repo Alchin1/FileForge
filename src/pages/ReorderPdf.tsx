@@ -99,7 +99,7 @@ export default function ReorderPdf() {
 
   const current = result?.key === key ? result.file : null;
   const iconBtn =
-    'rounded-md p-1.5 text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-900 disabled:opacity-30 dark:text-zinc-400 dark:hover:bg-ink-800 dark:hover:text-zinc-100';
+    'rounded-md p-1.5 text-muted transition-colors hover:bg-subtle hover:text-ink disabled:opacity-30';
 
   return (
     <ToolPage tool={tool}>
@@ -136,7 +136,7 @@ export default function ReorderPdf() {
                       >
                         <Undo2 className="h-3.5 w-3.5" /> Reset
                       </button>
-                      <span className="ml-auto text-xs text-zinc-500 tabular-nums dark:text-zinc-400">
+                      <span className="ml-auto text-xs text-muted tabular-nums">
                         {pluralize(pages.length, 'page')}
                         {removed > 0 && ` · ${removed} removed`}
                       </span>
@@ -146,26 +146,26 @@ export default function ReorderPdf() {
                       items={pages}
                       onChange={setItems}
                       className="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-4"
-                      itemClassName="rounded-xl"
+                      itemClassName="rounded-lg"
                       renderItem={(page, h) => {
                         const angle = (((page.baseRotation + page.rotate) % 360) + 360) % 360;
                         const sideways = angle === 90 || angle === 270;
                         const ratio = sideways ? page.height / page.width : page.width / page.height;
                         return (
-                          <div className="group cursor-grab rounded-xl border border-zinc-200/80 bg-zinc-50 p-2.5 active:cursor-grabbing dark:border-ink-700/70 dark:bg-ink-850">
+                          <div className="group cursor-grab rounded-lg border border-line bg-subtle p-2.5 active:cursor-grabbing">
                             <div className="flex aspect-[3/4] items-center justify-center">
                               <div
-                                className="relative flex max-h-full max-w-full items-center justify-center rounded-sm bg-white shadow-sm ring-1 ring-zinc-200 transition-all dark:bg-zinc-100"
+                                className="relative flex max-h-full max-w-full items-center justify-center rounded-sm bg-[#fbfaf7] shadow-sm ring-1 ring-black/10 transition-all"
                                 style={{ aspectRatio: String(ratio), width: ratio >= 0.75 ? '100%' : 'auto', height: ratio < 0.75 ? '100%' : 'auto' }}
                               >
                                 <div className="absolute inset-x-[15%] top-[14%] space-y-[6%]" aria-hidden="true">
-                                  <div className="h-1 rounded bg-zinc-200" />
-                                  <div className="h-1 w-4/5 rounded bg-zinc-200" />
-                                  <div className="h-1 w-3/5 rounded bg-zinc-200" />
+                                  <div className="h-1 rounded bg-[#e4e7e1]" />
+                                  <div className="h-1 w-4/5 rounded bg-[#e4e7e1]" />
+                                  <div className="h-1 w-3/5 rounded bg-[#e4e7e1]" />
                                 </div>
-                                <span className="text-2xl font-semibold text-zinc-800 tabular-nums">{page.index + 1}</span>
+                                <span className="font-display text-2xl font-semibold text-[#19221e] tabular-nums">{page.index + 1}</span>
                                 {angle !== 0 && (
-                                  <span className="absolute right-1 bottom-1 rounded bg-brand-600 px-1 text-[10px] font-medium text-white">{angle}°</span>
+                                  <span className="absolute right-1 bottom-1 rounded bg-[#287d57] px-1 text-[10px] font-medium text-white">{angle}°</span>
                                 )}
                               </div>
                             </div>
@@ -181,7 +181,7 @@ export default function ReorderPdf() {
                               </button>
                               <button
                                 type="button"
-                                className={`${iconBtn} hover:text-red-600 dark:hover:text-red-400`}
+                                className={`${iconBtn} hover:text-red-700 dark:hover:text-red-400`}
                                 onClick={() => setItems((prev) => prev && prev.filter((p) => p.id !== page.id))}
                                 disabled={pages.length === 1}
                                 aria-label={`Delete page ${page.index + 1}`}
@@ -210,17 +210,17 @@ export default function ReorderPdf() {
         }
         sidebar={
           <>
-            <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Settings</h2>
+            <h2 className="text-sm font-semibold text-ink">Settings</h2>
             <OutputNameField value={name} onChange={setName} />
-            <p className="text-xs leading-5 text-zinc-500 dark:text-zinc-400">
+            <p className="text-xs leading-5 text-muted">
               Drag pages to reorder them, or use the arrow buttons. Numbers show each page’s original position.
             </p>
-            <div className="border-t border-zinc-200/80 pt-5 dark:border-ink-700/70">
+            <div className="border-t border-line pt-5">
               <button type="button" className="btn-accent w-full py-3" disabled={!pages.length || busy} onClick={save}>
                 {busy && <Loader2 className="h-4 w-4 animate-spin" />}
                 {busy ? 'Saving…' : 'Save new PDF'}
               </button>
-              {pdf.loading && <p className="mt-3 text-center text-xs text-zinc-500">Reading document…</p>}
+              {pdf.loading && <p className="mt-3 text-center text-xs text-muted">Reading document…</p>}
             </div>
           </>
         }
